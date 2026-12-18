@@ -1,0 +1,10 @@
+[package]
+name = "cordn-go-crossread"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+cordn-core = { path = "../../../../cordn-rs/crates/cordn-core" }
+hex = "0.4"
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt", "rt-multi-thread", "sync", "time"] }

@@ -1,0 +1,14 @@
+{
+  "rust": {
+    "group_id": "crossread-rust-append",
+    "opaque_message_hex": "00ff80",
+    "created_at": 1700000000010,
+    "cursor": 1
+  },
+  "typescript": {
+    "group_id": "crossread-typescript-append",
+    "opaque_message_hex": "00cafe",
+    "created_at": 1700000000020,
+    "cursor": 1
+  }
+}
