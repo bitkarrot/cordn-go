@@ -45,8 +45,9 @@ type Config struct {
 	Store   cordn.Storage
 	Storage StorageConfig
 
-	ServerInfo cordnserver.ServerInfo
-	Announced  bool
+	ServerInfo        cordnserver.ServerInfo
+	Announced         bool
+	AllowPublicRelays bool
 	// AuthorizeRequest is optional and receives only the authenticated inner
 	// signer plus MCP method/tool names; organization policy stays in the host.
 	AuthorizeRequest cordnserver.RequestAuthorizer

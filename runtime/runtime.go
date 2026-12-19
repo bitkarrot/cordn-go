@@ -156,7 +156,7 @@ func NewEmbedded(config Config) (*Runtime, error) {
 	}
 	for _, relayURL := range config.RelayURLs {
 		parsed, err := url.Parse(relayURL)
-		if err != nil || !isLoopbackHost(parsed.Hostname()) {
+		if err != nil || (!config.AllowPublicRelays && !isLoopbackHost(parsed.Hostname())) {
 			return nil, errors.New("embedded Cordn runtime only supports loopback relay URLs")
 		}
 	}
@@ -211,6 +211,8 @@ func (r *Runtime) ContextVMErrors() <-chan error { return r.contextVM.Errors() }
 func (r *Runtime) Errors() <-chan error { return r.errors }
 
 func (r *Runtime) Ready() bool { return r.relayPool.Ready() }
+
+func (r *Runtime) Coordinator() *cordn.Coordinator { return r.coordinator }
 
 // Start starts relay subscriptions and the bounded retention cleanup loop. It
 // returns before the first EOSE; use WaitReady or StartAndWaitReady when the
