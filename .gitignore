@@ -1,0 +1,28 @@
+# Binaries and build artifacts
+/cordn
+/cordn-go
+*.test
+*.out
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# SQLite databases, journals, and WAL files
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+/data/
+
+# Keep test fixtures
+!storage/testdata/*.db
+
+# OS artifacts
+.DS_Store
+
+# Test / interop workspace
+/.interop/
